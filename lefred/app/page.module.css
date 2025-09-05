@@ -1,0 +1,75 @@
+.c1 {
+  background: url('https://tse3.mm.bing.net/th/id/OIP.E7WTzFxv9UKNT86qHF_bwAHaE8?pid=Api&P=0&h=180') no-repeat center center;
+  width: 100vw;
+  height: 100vh;
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between; /* top content + bottom image balanced */
+  padding: 40px 20px;
+  position: relative;
+}
+
+.c11 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  z-index: 2;
+}
+
+.logo {
+  width: 150px;  /* instead of fixed height */
+  height: auto;
+  object-fit: contain;
+}
+
+.t1 {
+  color: white;
+  font-size: 1.2rem;
+  font-weight: 500;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7); /* makes text readable */
+}
+
+.btnRow {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.btn1, .btn2 {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn1 {
+  background-color: white;
+  color: black;
+}
+
+.btn1:hover {
+  background-color: #f0f0f0;
+}
+
+.btn2 {
+  background-color: antiquewhite;
+  color: #333;
+}
+
+.btn2:hover {
+  background-color: #e6d5c3;
+}
+
+.bottomimg {
+  width: 120px; 
+  height: auto;
+  margin-bottom: 20px;
+  z-index: 1;
+  object-fit: contain;
+}
