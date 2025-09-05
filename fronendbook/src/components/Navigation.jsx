@@ -1,10 +1,7 @@
-"use client"
-
 import { useState } from "react"
-import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { BookOpen, Search, User, Heart, Library, Menu, X, Info } from "lucide-react"
+import { Link } from "react-router-dom"
+import { Button } from "./ui/Button"
+import { Input } from "./ui/Input"
 
 export function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -14,50 +11,43 @@ export function Navigation() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center space-x-2">
-            <BookOpen className="h-8 w-8 text-primary" />
+          <Link to="/" className="flex items-center space-x-2">
             <span className="text-xl font-bold text-foreground">BookVerse</span>
           </Link>
 
           {/* search bar  */}
           <div className="hidden md:flex flex-1 max-w-md mx-8">
             <div className="relative w-full">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
-              <Input placeholder="Search books, authors, genres..." className="pl-10 bg-background" />
+              <Input placeholder="Search books, authors, genres..." className="bg-background" />
             </div>
           </div>
 
           {/* navigation bar */}
           <div className="hidden md:flex items-center space-x-4">
-            <Link href="/library">
+            <Link to="/library">
               <Button variant="ghost" size="sm" className="text-foreground hover:text-primary">
-                <Library className="h-4 w-4 mr-2" />
                 Library
               </Button>
             </Link>
-            <Link href="/favorites">
+            <Link to="/favourites">
               <Button variant="ghost" size="sm" className="text-foreground hover:text-primary">
-                <Heart className="h-4 w-4 mr-2" />
-                Favorites
+                Favourites
               </Button>
             </Link>
-            <Link href="/about">
+            <Link to="/about">
               <Button variant="ghost" size="sm" className="text-foreground hover:text-primary">
-                <Info className="h-4 w-4 mr-2" />
                 About
               </Button>
             </Link>
-            <Link href="/login">
+            <Link to="/login">
               <Button variant="outline" size="sm">
-                <User className="h-4 w-4 mr-2" />
                 Login
               </Button>
             </Link>
           </div>
 
-          
           <Button variant="ghost" size="sm" className="md:hidden" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-            {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {isMenuOpen ? "Close" : "Menu"}
           </Button>
         </div>
 
@@ -65,30 +55,25 @@ export function Navigation() {
           <div className="md:hidden py-4 border-t border-border">
             <div className="space-y-3">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
-                <Input placeholder="Search books..." className="pl-10 bg-background" />
+                <Input placeholder="Search books..." className="bg-background" />
               </div>
-              <Link href="/library" className="block">
+              <Link to="/library" className="block">
                 <Button variant="ghost" className="w-full justify-start">
-                  <Library className="h-4 w-4 mr-2" />
                   Library
                 </Button>
               </Link>
-              <Link href="/favorites" className="block">
+              <Link to="/favourites" className="block">
                 <Button variant="ghost" className="w-full justify-start">
-                  <Heart className="h-4 w-4 mr-2" />
-                  Favorites
+                  Favourites
                 </Button>
               </Link>
-              <Link href="/about" className="block">
+              <Link to="/about" className="block">
                 <Button variant="ghost" className="w-full justify-start">
-                  <Info className="h-4 w-4 mr-2" />
                   About
                 </Button>
               </Link>
-              <Link href="/login" className="block">
+              <Link to="/login" className="block">
                 <Button variant="outline" className="w-full justify-start bg-transparent">
-                  <User className="h-4 w-4 mr-2" />
                   Login
                 </Button>
               </Link>
